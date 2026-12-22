@@ -16,4 +16,5 @@ updates:
     directory: /
     schedule: { interval: weekly }
     cooldown: { default-days: 7 }
-    groups: { npm: { patterns: ["*"], update-types: [minor, patch] } }
+    # v86 comes alone: the BIOS files in the Dockerfile are pinned to the commit its package was built from.
+    groups: { npm: { patterns: ["*"], exclude-patterns: [v86], update-types: [minor, patch] } }
